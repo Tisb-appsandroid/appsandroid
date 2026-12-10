@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apps Android — Lịch Âm · Sự kiện và Thời tiết</title>
+<meta name="description" content="Apps Android — Trang tải ứng dụng Android. Lịch Âm – Sự kiện và Thời tiết: lịch âm–dương chuẩn Việt Nam, ca dao mỗi ngày, ngày lễ, thời tiết tới cấp phường/xã, giờ thế giới, tử vi và widget màn hình chính.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #0a1128;
+    color: #eef2ff;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* Thanh thương hiệu */
+  .brand-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 16px 0;
+  }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 10px; flex: 0 0 auto;
+    background: linear-gradient(145deg, #3ddc84, #1faa59);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-name { font-size: 20px; font-weight: 800; letter-spacing: .2px; }
+  .brand-sub { font-size: 13px; color: #a9b6d8; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 44px 20px 40px;
+    border-radius: 24px;
+    background:
+      radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.85) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 28% 64%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(2px 2px at 78% 16%, rgba(255,255,255,.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 48%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 64% 78%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(2px 2px at 42% 10%, rgba(255,255,255,.7) 50%, transparent 51%),
+      linear-gradient(170deg, #16265c 0%, #0d1a42 55%, #0a1128 100%);
+    border: 1px solid rgba(255,255,255,.10);
+    overflow: hidden;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase;
+    color: #ffd97a;
+    border: 1px solid rgba(255,217,122,.45);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 20px;
+  }
+  .app-icon {
+    width: 104px; height: 104px; margin: 0 auto 18px;
+    border-radius: 26px;
+    background: linear-gradient(160deg, #1d3577, #0d1a42);
+    border: 1px solid rgba(255,255,255,.16);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 14px 34px rgba(0,0,0,.45);
+  }
+  h1 { font-size: clamp(26px, 6vw, 38px); line-height: 1.25; font-weight: 800; }
+  .hero-desc { color: #c3cdef; max-width: 520px; margin: 12px auto 26px; font-size: 16px; }
+  .btn-download {
+    display: inline-block;
+    background: linear-gradient(160deg, #ffd97a, #f2b83b);
+    color: #241a02;
+    font-size: 18px; font-weight: 800; letter-spacing: .4px;
+    text-decoration: none;
+    padding: 15px 44px;
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(242,184,59,.35);
+  }
+  .btn-download:active { transform: translateY(1px); }
+  .version-line { margin-top: 14px; font-size: 14px; color: #a9b6d8; }
+
+  /* Mục nội dung */
+  section { padding: 40px 0 8px; }
+  h2 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+  .section-sub { color: #a9b6d8; margin-bottom: 22px; font-size: 15px; }
+  .features { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 600px) { .features { grid-template-columns: 1fr 1fr; } }
+  .feature {
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .feature-icon { font-size: 26px; line-height: 1; margin-bottom: 10px; }
+  .feature h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 5px; }
+  .feature p { font-size: 14.5px; color: #c3cdef; }
+
+  .steps { display: grid; gap: 12px; }
+  .step {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 18px;
+    padding: 16px 18px;
+  }
+  .step-num {
+    flex: 0 0 auto;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(160deg, #ffd97a, #f2b83b);
+    color: #241a02; font-weight: 800; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { font-size: 16px; font-weight: 700; }
+  .step p { font-size: 14.5px; color: #c3cdef; }
+  .note { margin-top: 16px; font-size: 14px; color: #a9b6d8; }
+
+  footer {
+    margin-top: 44px;
+    padding: 22px 0 34px;
+    border-top: 1px solid rgba(255,255,255,.10);
+    text-align: center;
+    font-size: 14px; color: #a9b6d8;
+  }
+  footer .foot-brand { color: #eef2ff; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand-bar">
+    <div class="brand-logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 20v-7.5A6 6 0 0 1 18 12.5V20" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="9.5" cy="10.5" r="1.3" fill="#ffffff"/>
+        <circle cx="14.5" cy="10.5" r="1.3" fill="#ffffff"/>
+        <path d="M8.5 4.5 10 7M15.5 4.5 14 7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Apps Android</div>
+      <div class="brand-sub">Trang tải ứng dụng Android</div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <span class="badge">Ứng dụng nổi bật · App đầu tiên của Apps Android</span>
+    <div class="app-icon" aria-hidden="true">
+      <svg width="62" height="62" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M68 12a38 38 0 1 0 20 55A30 30 0 0 1 68 12z" fill="#ffd97a"/>
+        <circle cx="76" cy="24" r="3.2" fill="#ffffff"/>
+        <circle cx="86" cy="40" r="2.2" fill="#ffffff" opacity=".8"/>
+        <circle cx="66" cy="16" r="1.8" fill="#ffffff" opacity=".7"/>
+      </svg>
+    </div>
+    <h1>Lịch Âm – Sự kiện và Thời tiết</h1>
+    <p class="hero-desc">Lịch âm–dương chuẩn Việt Nam trên tờ lịch mỗi ngày, kèm ngày lễ, thời tiết chi tiết và giờ thế giới — nhẹ, nhanh, dùng ngay không cần đăng ký.</p>
+    <a class="btn-download" href="lich-am.apk" download>TẢI APP</a>
+    <div class="version-line">Phiên bản 1.3 · Android · 1,5 MB</div>
+  </div>
+
+  <section>
+    <h2>Tính năng chính</h2>
+    <p class="section-sub">Lịch Âm là ứng dụng đầu tiên của Apps Android, gồm:</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">🌙</div>
+        <h3>Lịch âm–dương chuẩn Việt Nam</h3>
+        <p>Ngày âm, Can Chi, ngày hoàng đạo và giờ tốt mỗi ngày, đếm ngược tới Tết.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">📜</div>
+        <h3>365 câu ca dao, danh ngôn</h3>
+        <p>Mỗi ngày một câu ca dao, tục ngữ hay danh ngôn hay ngay trên tờ lịch — đủ trọn 365 ngày, không lặp.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">🎉</div>
+        <h3>Ngày lễ &amp; lễ hội 23 nước</h3>
+        <p>Ngày lễ Việt Nam kèm ngày gốc của sự kiện, và lễ hội đặc trưng của 23 quốc gia.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">🌤️</div>
+        <h3>Thời tiết tới cấp phường/xã</h3>
+        <p>Tìm được cả 3.321 phường, xã, đặc khu sau sáp nhập; dự báo chi tiết 24 giờ và 7 ngày.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">🌍</div>
+        <h3>Giờ thế giới &amp; tử vi</h3>
+        <p>Giờ của 23 nước với cờ thật và múi giờ đầy đủ, kèm tử vi theo ngày sinh âm lịch.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" aria-hidden="true">🧩</div>
+        <h3>Widget màn hình chính</h3>
+        <p>Lịch tháng, lịch mini và đồng hồ kèm bản đồ Việt Nam — Hoàng Sa, Trường Sa đầy đủ — ngay ngoài màn hình chính.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hướng dẫn cài đặt</h2>
+    <p class="section-sub">Chỉ 4 bước, chưa tới một phút:</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Tải file APK</h3>
+          <p>Bấm nút <strong>TẢI APP</strong> ở trên để tải file <strong>lich-am.apk</strong> về điện thoại.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Mở file vừa tải</h3>
+          <p>Chạm vào thông báo tải xong, hoặc mở ứng dụng Tệp/Downloads và chọn lich-am.apk.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Cho phép cài đặt (lần đầu)</h3>
+          <p>Nếu máy hỏi, chọn cho phép trình duyệt cài ứng dụng — chỉ cần làm một lần duy nhất.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Bấm Cài đặt</h3>
+          <p>Chờ vài giây là xong. Cập nhật bản mới sau này cứ tải lại file tại trang này và cài đè — dữ liệu của bạn được giữ nguyên.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Ứng dụng dành cho điện thoại Android. File nhẹ khoảng 1,5 MB.</p>
+  </section>
+
+  <footer>
+    <span class="foot-brand">Apps Android</span> · Phiên bản 1.3 · Cập nhật 10/12/2026
+  </footer>
+
+</div>
+</body>
+</html>
