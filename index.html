@@ -113,6 +113,55 @@
   .step p { font-size: 14.5px; color: #c3cdef; }
   .note { margin-top: 16px; font-size: 14px; color: #a9b6d8; }
 
+  /* Đánh giá & góp ý */
+  .review-box {
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 18px;
+    padding: 20px 18px;
+  }
+  .stars { display: flex; gap: 6px; margin: 4px 0 6px; }
+  .star {
+    appearance: none; -webkit-appearance: none;
+    background: none; border: none; cursor: pointer;
+    font-size: 38px; line-height: 1; padding: 2px;
+    color: rgba(255,255,255,.28);
+    transition: color .15s ease, transform .15s ease;
+  }
+  .star.lit { color: #ffd97a; text-shadow: 0 0 14px rgba(255,217,122,.55); }
+  .star:active { transform: scale(1.15); }
+  .star:focus-visible { outline: 2px solid #ffd97a; outline-offset: 2px; border-radius: 8px; }
+  .rating-hint { font-size: 14px; color: #a9b6d8; min-height: 21px; margin-bottom: 14px; }
+  .rating-hint.warn { color: #ffb3b3; font-weight: 700; }
+  .review-box label { display: block; font-size: 14.5px; font-weight: 700; margin: 12px 0 6px; }
+  .review-box textarea,
+  .review-box input[type="text"] {
+    width: 100%;
+    background: rgba(10,17,40,.55);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px;
+    color: #eef2ff;
+    font: inherit; font-size: 15px;
+    padding: 12px 14px;
+  }
+  .review-box textarea { min-height: 110px; resize: vertical; }
+  .review-box textarea::placeholder,
+  .review-box input[type="text"]::placeholder { color: #7e8cb5; }
+  .review-box textarea:focus,
+  .review-box input[type="text"]:focus { outline: 2px solid rgba(255,217,122,.7); outline-offset: 1px; border-color: transparent; }
+  .btn-send {
+    display: inline-block; margin-top: 18px;
+    background: linear-gradient(160deg, #ffd97a, #f2b83b);
+    color: #241a02;
+    font: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: .3px;
+    border: none; cursor: pointer;
+    padding: 13px 34px;
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(242,184,59,.30);
+  }
+  .btn-send:active { transform: translateY(1px); }
+  .send-note { margin-top: 12px; font-size: 13.5px; color: #a9b6d8; }
+
   footer {
     margin-top: 44px;
     padding: 22px 0 34px;
@@ -230,10 +279,85 @@
     <p class="note">Ứng dụng dành cho điện thoại Android. File nhẹ khoảng 1,5 MB.</p>
   </section>
 
+  <section>
+    <h2>Đánh giá &amp; góp ý</h2>
+    <p class="section-sub">Bạn dùng Lịch Âm thấy thế nào? Chấm sao và góp ý giúp Apps Android làm app tốt hơn nhé.</p>
+    <div class="review-box">
+      <div class="stars" role="radiogroup" aria-label="Chọn số sao đánh giá">
+        <button type="button" class="star" data-value="1" role="radio" aria-checked="false" aria-label="1 sao">★</button>
+        <button type="button" class="star" data-value="2" role="radio" aria-checked="false" aria-label="2 sao">★</button>
+        <button type="button" class="star" data-value="3" role="radio" aria-checked="false" aria-label="3 sao">★</button>
+        <button type="button" class="star" data-value="4" role="radio" aria-checked="false" aria-label="4 sao">★</button>
+        <button type="button" class="star" data-value="5" role="radio" aria-checked="false" aria-label="5 sao">★</button>
+      </div>
+      <p class="rating-hint" id="rating-hint">Chạm vào sao để chọn mức đánh giá.</p>
+
+      <label for="review-text">Góp ý của bạn</label>
+      <textarea id="review-text" placeholder="Ví dụ: tính năng bạn mong muốn có thêm, lỗi bạn gặp khi dùng, chỗ nào khó hiểu..."></textarea>
+
+      <label for="review-name">Tên hiển thị (tuỳ chọn)</label>
+      <input type="text" id="review-name" placeholder="Tên của bạn" autocomplete="name">
+
+      <button type="button" class="btn-send" id="btn-send-review">Gửi đánh giá</button>
+      <p class="send-note">Gửi qua GitHub — cần tài khoản GitHub (miễn phí). Góp ý của bạn hiển thị công khai tại trang dự án.</p>
+    </div>
+  </section>
+
   <footer>
     <span class="foot-brand">Apps Android</span> · Phiên bản 1.3 · Cập nhật 10/12/2026
   </footer>
 
 </div>
+<script>
+(function () {
+  var selected = 0;
+  var stars = Array.prototype.slice.call(document.querySelectorAll('.star'));
+  var hint = document.getElementById('rating-hint');
+  var labels = ['', '1/5 sao — Chưa hài lòng', '2/5 sao — Cần cải thiện', '3/5 sao — Tạm ổn', '4/5 sao — Tốt', '5/5 sao — Rất hài lòng'];
+
+  function paint() {
+    stars.forEach(function (star) {
+      var value = parseInt(star.getAttribute('data-value'), 10);
+      var lit = value <= selected;
+      star.classList.toggle('lit', lit);
+      star.setAttribute('aria-checked', value === selected ? 'true' : 'false');
+    });
+  }
+
+  stars.forEach(function (star) {
+    star.addEventListener('click', function () {
+      selected = parseInt(star.getAttribute('data-value'), 10);
+      paint();
+      hint.textContent = labels[selected];
+      hint.classList.remove('warn');
+    });
+  });
+
+  document.getElementById('btn-send-review').addEventListener('click', function () {
+    if (!selected) {
+      hint.textContent = 'Bạn chọn số sao trước nhé.';
+      hint.classList.add('warn');
+      document.querySelector('.stars').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var feedback = document.getElementById('review-text').value.trim();
+    var name = document.getElementById('review-name').value.trim();
+    var title = 'Đánh giá Lịch Âm: ' + selected + '/5 sao';
+    var bodyLines = [
+      'Số sao: ' + selected + '/5',
+      '',
+      'Góp ý:',
+      feedback || '(không có góp ý thêm)'
+    ];
+    if (name) {
+      bodyLines.push('', 'Tên hiển thị: ' + name);
+    }
+    var url = 'https://github.com/Tisb-appsandroid/appsandroid/issues/new'
+      + '?title=' + encodeURIComponent(title)
+      + '&body=' + encodeURIComponent(bodyLines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
 </body>
 </html>
